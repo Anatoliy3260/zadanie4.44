@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ employee.get_full_name }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            {% if main_image %}
+            <img src="{{ main_image.image.url }}" class="card-img-top" alt="Основное фото" style="height: 300px; object-fit: cover;">
+            {% endif %}
+            <div class="card-body">
+                <h4>{{ employee.get_full_name }}</h4>
+                <p><strong>Пол:</strong> {{ employee.get_gender_display }}</p>
+                <p><strong>Стаж:</strong> {{ work_experience_days }} дней</p>
+                {% if workplace %}
+                <p><strong>Номер стола:</strong> {{ workplace.desk_number }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4>Навыки и умения</h4>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    {% for skill in skills %}
+                    <span class="badge bg-info text-dark me-1 mb-1" style="font-size: 1em;">
+                        {{ skill.skill.name }}: {{ skill.proficiency_level }}/10
+                    </span>
+                    {% endfor %}
+                </div>
+
+                <h5>Описание:</h5>
+                <div class="border p-3">
+                    {{ employee.description|safe }}
+                </div>
+            </div>
+        </div>
+
+        {% if other_images %}
+        <div class="card mt-3">
+            <div class="card-header">
+                <h4>Галерея изображений</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for image in other_images %}
+                    <div class="col-md-4 mb-3">
+                        <img src="{{ image.image.url }}" class="img-fluid rounded" alt="Фото {{ forloop.counter|add:1 }}">
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-12">
+        <a href="{% url 'employees:employee_list' %}" class="btn btn-secondary">Назад к списку</a>
+    </div>
+</div>
+{% endblock %}

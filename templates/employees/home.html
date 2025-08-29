@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>Добро пожаловать в систему управления сотрудниками</h1>
+        <p>Это главная страница проекта. Здесь вы можете просматривать информацию о сотрудниках компании.</p>
+
+        <div class="alert alert-info">
+            <h4>Статистика компании</h4>
+            <p>Общее количество сотрудников: <strong>{{ total_employees }}</strong></p>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <h2>Последние сотрудники</h2>
+        <p>4 последних сотрудника, принятых на работу:</p>
+    </div>
+</div>
+
+<div class="row">
+    {% for employee in employees %}
+    <div class="col-md-3 mb-4">
+        <div class="card h-100">
+            {% if employee.get_main_image %}
+            <img src="{{ employee.get_main_image.image.url }}" class="card-img-top" alt="{{ employee.get_full_name }}" style="height: 200px; object-fit: cover;">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ employee.get_full_name }}</h5>
+                <p class="card-text">
+                    {% for skill in employee.employeeskill_set.all|slice:":3" %}
+                        <span class="badge bg-secondary">{{ skill.skill.name }} ({{ skill.proficiency_level }})</span>
+                    {% endfor %}
+                </p>
+                <p class="card-text">
+                    <small class="text-muted">
+                        Стаж: {{ employee.get_work_experience_days }} дней
+                    </small>
+                </p>
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'employees:employee_detail' employee.user.username %}" class="btn btn-primary btn-sm">Подробнее</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
